@@ -2,6 +2,10 @@
 name = "fdap-login"
 version = "0.1.0"
 edition = "2021"
+license = "ISC"
+repository = "https://github.com/andrewbaxter/fdap-login"
+readme = "../readme.md"
+description = "A minimal login page backed by FDAP"
 
 [dependencies]
 aargvark = { version = "0.13", features = ["serde_json"] }
