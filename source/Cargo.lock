@@ -1027,7 +1027,7 @@ dependencies = [
 
 [[package]]
 name = "fdap-login"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aargvark",
  "argon2",
@@ -1050,7 +1050,7 @@ dependencies = [
  "moka",
  "openidconnect",
  "path-absolutize",
- "pkcs8 0.11.0",
+ "pkcs8 0.10.2",
  "rand 0.10.3",
  "rpassword",
  "schemars 1.2.3",
