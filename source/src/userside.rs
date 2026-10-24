@@ -77,7 +77,10 @@ pub async fn check_login<
     let user =
         state
             .fdap
-            .user_get::<&str, _>(&resp.user, ["fdap-login"], 10000)
+            .user_get::<&str, _>(htwrap::htreq::Limits {
+                read_body_size: 10000,
+                ..Default::default()
+            }, &resp.user, ["fdap-login"])
             .await
             .context_with("Error looking up user in FDAP", ea!(user = resp.user))?
             .context_with("No user found in FDAP", ea!(user = resp.user))?;
