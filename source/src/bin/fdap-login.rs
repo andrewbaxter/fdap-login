@@ -29,13 +29,8 @@ use {
     },
     moka::future::Cache,
     openidconnect::core::CoreEdDsaPrivateSigningKey,
-    password_hash::SaltString,
-    rand::{
-        rngs::OsRng,
-        thread_rng,
-    },
     std::{
-        collections::BTreeMap,
+        collections::HashMap,
         sync::Arc,
         time::Duration,
     },
@@ -73,7 +68,7 @@ async fn main1() -> Result<(), loga::Error> {
             println!(
                 "{}",
                 Argon2::default()
-                    .hash_password(pw.as_bytes(), &SaltString::generate(&mut OsRng))
+                    .hash_password(pw.as_bytes())
                     .context("Error hashing password")?
             );
         },
@@ -99,7 +94,7 @@ async fn main1() -> Result<(), loga::Error> {
                 authorization_codes: Cache::builder().time_to_idle(Duration::from_secs(30)).build(),
                 authorize_ratelimit: governor::RateLimiter::keyed(Quota::per_minute(2.try_into().unwrap())),
                 jwt_key: CoreEdDsaPrivateSigningKey::from_ed25519_pem(
-                    &ed25519_dalek::SigningKey::generate(&mut thread_rng())
+                    &ed25519_dalek::SigningKey::generate(&mut rand::rng())
                         .to_pkcs8_pem(pkcs8::LineEnding::LF)
                         .unwrap(),
                     None,
@@ -115,7 +110,7 @@ async fn main1() -> Result<(), loga::Error> {
                 {
                     let log = log.clone();
                     let state = state.clone();
-                    let mut routes = BTreeMap::new();
+                    let mut routes = HashMap::new();
                     routes.insert("/static".to_string(), static_::endpoint(&state));
                     for (k, v) in oidc::endpoints(&state) {
                         routes.insert(k, v);

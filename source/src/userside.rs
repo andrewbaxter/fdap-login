@@ -3,7 +3,10 @@ use {
         interface,
         state::State,
     },
-    argon2::PasswordHash,
+    argon2::{
+        PasswordHash,
+        PasswordVerifier,
+    },
     askama::DynTemplate,
     http::{
         header::CONTENT_TYPE,
@@ -89,7 +92,8 @@ pub async fn check_login<
     if !state.authorize_ratelimit.check_key(&peer_addr).is_ok() {
         return Ok(CheckLoginRes::Resp(response_429()));
     };
-    if password.verify_password(&[&argon2::Argon2::default(), &scrypt::Scrypt], &resp.password).is_err() {
+    let verifiers: [&dyn PasswordVerifier<PasswordHash>; 2] = [&argon2::Argon2::default(), &scrypt::Scrypt::default()];
+    if !verifiers.iter().any(|v| v.verify_password(resp.password.as_bytes(), &password).is_ok()) {
         return Ok(CheckLoginRes::Fail);
     }
     return Ok(CheckLoginRes::Pass(CheckLoginResPass { user: resp.user }));

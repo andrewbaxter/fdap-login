@@ -6,6 +6,7 @@ use {
         Serialize,
     },
     std::{
+        borrow::Cow,
         net::SocketAddr,
         path::PathBuf,
     },
@@ -14,11 +15,11 @@ use {
 pub struct SerdeUrl(pub Uri);
 
 impl JsonSchema for SerdeUrl {
-    fn schema_name() -> String {
-        return "Url".to_string();
+    fn schema_name() -> Cow<'static, str> {
+        return Cow::Borrowed("Url");
     }
 
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
+    fn json_schema(gen: &mut schemars::SchemaGenerator) -> schemars::Schema {
         return String::json_schema(gen);
     }
 }

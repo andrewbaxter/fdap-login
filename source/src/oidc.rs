@@ -72,7 +72,7 @@ use {
         SubjectIdentifier,
         TokenUrl,
     },
-    rand::distributions::DistString,
+    rand::distr::SampleString,
     serde::{
         Deserialize,
         Serialize,
@@ -84,7 +84,7 @@ use {
     },
 };
 
-const JWS_SIGNING_ALG: CoreJwsSigningAlgorithm = CoreJwsSigningAlgorithm::EdDsaEd25519;
+const JWS_SIGNING_ALG: CoreJwsSigningAlgorithm = CoreJwsSigningAlgorithm::EdDsa;
 const PATH_AUTHORIZE: &str = "oidc/authorize";
 const PATH_JWKS: &str = "oidc/jwks";
 const PATH_TOKEN: &str = "oidc/token";
@@ -173,7 +173,7 @@ pub async fn handle_authorize<
             let Some(session) = state.sessions.get(c.value()).await else {
                 break;
             };
-            let authorization_code = rand::distributions::Alphanumeric.sample_string(&mut rand::thread_rng(), 64);
+            let authorization_code = rand::distr::Alphanumeric.sample_string(&mut rand::rng(), 64);
             let out = resp_auth_redirect(&oidc_params, None, &authorization_code);
             state.authorization_codes.insert(authorization_code, Arc::new(AuthorizationCodeData {
                 nonce: oidc_params.nonce,
@@ -202,9 +202,9 @@ pub async fn handle_authorize<
                     error = true;
                 },
                 CheckLoginRes::Pass(res) => {
-                    let session_id = rand::distributions::Alphanumeric.sample_string(&mut rand::thread_rng(), 64);
+                    let session_id = rand::distr::Alphanumeric.sample_string(&mut rand::rng(), 64);
                     let authorization_code =
-                        rand::distributions::Alphanumeric.sample_string(&mut rand::thread_rng(), 64);
+                        rand::distr::Alphanumeric.sample_string(&mut rand::rng(), 64);
                     let out = resp_auth_redirect(&oidc_params, Some(&session_id), &authorization_code);
                     let session = Arc::new(Session { user_id: res.user });
                     state.sessions.insert(session_id, session.clone()).await;
