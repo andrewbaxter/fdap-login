@@ -134,17 +134,12 @@ async fn main1() -> Result<(), loga::Error> {
                                     return Ok(());
                                 },
                             };
-                            tokio::task::spawn({
-                                let log = log.clone();
-                                async move {
-                                    match htserve::handler::root_handle_http(&log, routes, stream).await {
-                                        Ok(_) => (),
-                                        Err(e) => {
-                                            log.log_err(loga::DEBUG, e.context("Error serving connection"));
-                                        },
-                                    }
-                                }
-                            });
+                            htserve::handler::root_handle_http(
+                                &log,
+                                htserve::handler::Limits::default(),
+                                routes,
+                                stream,
+                            );
                             return Ok(());
                         }
                     }

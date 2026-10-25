@@ -1014,9 +1014,9 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
 name = "fdap"
-version = "0.1.5"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1156aef38c78932e72fcb3eaeed00792024c166418faee6293ede5f533de2d7e"
+checksum = "e5618d755b22d14b5ec0b296775d1514953279ba70ff18223e4a4debfc067559"
 dependencies = [
  "http",
  "htwrap",
@@ -1050,7 +1050,7 @@ dependencies = [
  "moka",
  "openidconnect",
  "path-absolutize",
- "pkcs8 0.10.2",
+ "pkcs8 0.11.0",
  "rand 0.10.3",
  "rpassword",
  "schemars 1.2.3",
@@ -1551,9 +1551,9 @@ checksum = "df3b46402a9d5adb4c86a0cf463f42e19994e3ee891101b1841f30a545cb49a9"
 
 [[package]]
 name = "htwrap"
-version = "0.17.0"
+version = "0.18.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "228c97294f6b8e5c0a17ad42793291cac82d3a96ba37628abe2b34520fea3e1d"
+checksum = "7b011dc6ceb0e06697d1c05b58383a5a472feca64163d57d4589df4384258407"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -1565,19 +1565,17 @@ dependencies = [
  "http-body",
  "http-body-util",
  "hyper",
- "hyper-rustls",
  "hyper-util",
  "loga",
  "rand 0.10.3",
  "rustls",
+ "rustls-native-certs",
  "serde",
  "serde_json",
  "sha2 0.11.1",
  "tokio",
  "tokio-rustls",
- "tokio-stream",
  "tokio-util",
- "tower-service",
 ]
 
 [[package]]
@@ -1620,9 +1618,7 @@ dependencies = [
  "http",
  "hyper",
  "hyper-util",
- "log",
  "rustls",
- "rustls-native-certs",
  "tokio",
  "tokio-rustls",
  "tower-service",
@@ -2234,7 +2230,7 @@ version = "5.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "51e219e79014df21a225b1860a479e2dcd7cbd9130f4defd4bd0e191ea31d67d"
 dependencies = [
- "base64 0.21.7",
+ "base64 0.22.1",
  "chrono",
  "getrandom 0.2.17",
  "http",

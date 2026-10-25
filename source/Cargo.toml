@@ -14,14 +14,14 @@ askama = "0.16"
 chrono = "0.4"
 cookie = "0.18"
 ed25519-dalek = { version = "3", features = ["rand_core", "pem"] }
-fdap = "0.1"
+fdap = "0.2"
 flowcontrol = "0.2"
 governor = "0.10"
 http = "1"
 http-body = "1"
 http-body-util = "0.1"
 http-serde = "2"
-htwrap = { version = "0.17" }
+htwrap = { version = "0.18" }
 hyper = { version = "1", features = ["server", "http1"] }
 hyper-util = { version = "0.1", features = ["tokio", "server-auto"] }
 loga = "0.5"

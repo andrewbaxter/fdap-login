@@ -93,7 +93,7 @@ pub async fn handle_authorize<
     'a,
 >(state: &'a Arc<State>, args: HandlerArgs<'a>) -> Result<Response<Body>, loga::Error> {
     let forwarded = htserve::forwarded::parse_all_forwarded(&args.head.headers).unwrap_or_default();
-    let peer_ip = forwarded.iter().flat_map(|x| x.for_.iter()).map(|x| x.0).next().unwrap_or(args.peer_addr.ip());
+    let peer_ip = forwarded.iter().flat_map(|x| x.for_.as_ref().and_then(|n| n.ip())).next().unwrap_or(args.peer_addr.ip());
     const COOKIE_SESSION: &str = "fdap_oidc_session";
     let mut error = false;
 
@@ -236,17 +236,29 @@ pub fn endpoints(state: &Arc<State>) -> BTreeMap<String, Box<dyn Handler<Body>>>
                         return response_400(e.to_string());
                     },
                 };
+                let join = |path: &str| -> Result<String, String> {
+                    return Ok(base_url.join(path).map_err(|e| e.to_string())?.to_string());
+                };
+                let (auth_url, jwks_url, token_url) =
+                    match (|| -> Result<_, String> {
+                        return Ok((join(PATH_AUTHORIZE)?, join(PATH_JWKS)?, join(PATH_TOKEN)?));
+                    })() {
+                        Ok(u) => u,
+                        Err(e) => {
+                            return response_400(e);
+                        },
+                    };
                 let well_known =
                     CoreProviderMetadata::new(
                         IssuerUrl::new(base_url.to_string()).unwrap(),
-                        AuthUrl::new(base_url.join(PATH_AUTHORIZE).to_string()).unwrap(),
-                        JsonWebKeySetUrl::new(base_url.join(PATH_JWKS).to_string()).unwrap(),
+                        AuthUrl::new(auth_url).unwrap(),
+                        JsonWebKeySetUrl::new(jwks_url).unwrap(),
                         vec![ResponseTypes::new(vec![CoreResponseType::Code])],
                         vec![CoreSubjectIdentifierType::Public],
                         vec![JWS_SIGNING_ALG],
                         EmptyAdditionalProviderMetadata {},
                     )
-                        .set_token_endpoint(Some(TokenUrl::new(base_url.join(PATH_TOKEN).to_string()).unwrap()))
+                        .set_token_endpoint(Some(TokenUrl::new(token_url).unwrap()))
                         .set_scopes_supported(Some(vec![Scope::new("openid".to_string())]));
                 return response_200_json(&well_known);
             })) as Box<dyn Handler<Body>>
