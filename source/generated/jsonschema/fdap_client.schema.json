@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Client",
+  "description": "An OIDC relying party. Stored in FDAP at `/fdap-login/clients/CLIENT_ID`.",
+  "type": "object",
+  "properties": {
+    "redirect_uris": {
+      "description": "Allowed redirect URIs. The `redirect_uri` in authorization requests must\nexactly match one of these.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "secret": {
+      "description": "The client secret, used to authenticate the client at the token endpoint\n(via HTTP basic auth or `client_secret` in the form body). If absent, this is\na public client and PKCE (S256) is required instead.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "redirect_uris"
+  ]
+}

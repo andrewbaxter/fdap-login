@@ -22,4 +22,8 @@ fn main() {
         root.join("fdap_user.schema.json"),
         serde_json::to_vec_pretty(&schema_for!(interface::fdap::User)).unwrap(),
     ).unwrap();
+    write(
+        root.join("fdap_client.schema.json"),
+        serde_json::to_vec_pretty(&schema_for!(interface::fdap::Client)).unwrap(),
+    ).unwrap();
 }

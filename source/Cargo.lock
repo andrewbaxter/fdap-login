@@ -1014,9 +1014,9 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
 name = "fdap"
-version = "0.2.0"
+version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e5618d755b22d14b5ec0b296775d1514953279ba70ff18223e4a4debfc067559"
+checksum = "e0c25939fd103b83c1886b74215fa08fdb503e4b0de385f5e0ac99930a5e27ce"
 dependencies = [
  "http",
  "htwrap",
@@ -1032,6 +1032,7 @@ dependencies = [
  "aargvark",
  "argon2",
  "askama",
+ "base64 0.22.1",
  "chrono",
  "cookie",
  "ed25519-dalek 3.0.0",
@@ -1045,11 +1046,13 @@ dependencies = [
  "htwrap",
  "hyper",
  "hyper-util",
+ "ipnet",
  "loga",
  "mime_guess",
  "moka",
  "openidconnect",
  "path-absolutize",
+ "percent-encoding",
  "pkcs8 0.11.0",
  "rand 0.10.3",
  "rpassword",
@@ -1058,6 +1061,7 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_urlencoded",
+ "subtle",
  "taskmanager",
  "tokio",
  "tokio-stream",
@@ -1880,6 +1884,7 @@ version = "2.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "791930b43c0d5973160d90a8f3894509f2b273430f5c5c73b668636d0287c5c0"
 dependencies = [
+ "schemars 1.2.3",
  "serde",
 ]
 
@@ -3496,7 +3501,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",

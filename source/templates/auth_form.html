@@ -10,9 +10,10 @@
   <body>
     <form method="post" action="?{{oidc_params}}">
       {% if error %}<div class="error">Error logging in.</div>{% endif %}
-      <label><span>User</span> <input type="text" name="user" placeholder="User" autofocus /></label>
-      <label><span>Password</span> <input type="password" name="password" placeholder="Password" /></label>
-      <input type="submit" value="Login"></input>
+      <input type="hidden" name="csrf" value="{{csrf}}" />
+      <label><span>User</span> <input type="text" name="user" placeholder="User" autocomplete="username" autofocus /></label>
+      <label><span>Password</span> <input type="password" name="password" placeholder="Password" autocomplete="current-password" /></label>
+      <input type="submit" value="Login" />
     </form>
   </body>
 </html>

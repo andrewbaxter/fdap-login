@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "User",
+  "description": "Stored in FDAP at `/user/USERNAME/fdap-login`.",
   "type": "object",
   "properties": {
     "password": {
